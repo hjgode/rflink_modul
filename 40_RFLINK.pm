@@ -79,7 +79,9 @@ my %sets = (
 );
 
 my %gets = (
-  '?'                 =>  ['', \&RFLINK_Get ]
+  '?'                 =>  ['', \&RFLINK_Get ],
+  'version'           =>  ['noArg', \&RFLINK_Get],
+  'status'           =>  ['noArg', \&RFLINK_Get],
 );
 
 sub
@@ -193,16 +195,31 @@ RFLINK_Define($$)
   return $ret;
 }
 
+###############################
 sub RFLINK_Get
 {
-  my ($hash,$name, @a) = @_;
+my ( $hash, $name, $opt, @args ) = @_;
 
-  return "\"get RFLINK\" needs at least one parameter" if(@a < 1);
+  return "\"get $name\" needs at least one argument" unless(defined($opt));
 
-  if (!exists($gets{$a[0]})) {
-    return "Unknown argument $a[0], choose one of supported commands";
+  if($opt eq "version") 
+  {
+     RFLINK_SimpleWrite($hash, "10;VERSION;");
+    
+     return "Version 1.0";
   }
-#  return $rcode;    # We will exit here, and give an output only, $rcode has some value
+  elsif($opt eq "status")
+  {
+     return "status";
+  }
+  elsif($opt eq "power")
+  {
+     return "power";
+  }
+  else
+  {
+	  return "Unknown argument $opt, choose one of version status power";
+  }
 
 }
 
@@ -579,6 +596,17 @@ sub RFLINK_Attr {
 1;
 
 =pod
+RFLINK control commands
+
+10;REBOOT; => Reboot RFLink Gateway hardware
+10;PING; => a "keep alive" function. Is replied with: 20;99;PONG;
+10;VERSION; => Version and build indicator. Is replied with: 20;99;"RFLink Gateway software version";
+10;RFDEBUG=ON; => ON/OFF to Enable/Disable showing of RF packets. Is replied with: 20;99;RFDEBUG="state";
+10;RFUDEBUG=ON; => ON/OFF to Enable/Disable showing of undecoded RF packets. Is replied with: 20;99;RFUDEBUG="state";
+10;QRFDEBUG=ON; => ON/OFF to Enable/Disable showing of undecoded RF packets. Is replied with: 20;99;QRFDEBUG="state";
+
+QRFDEBUG is a faster version of RFUDEBUG but all pulse times are shown in hexadecimal and need to be multiplied by 30
+
 RFLink Startup communication example:
 
 20;00;Nodo RadioFrequencyLink - RFLink Gateway V1.1 - R46;

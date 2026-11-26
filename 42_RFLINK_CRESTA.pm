@@ -96,6 +96,16 @@ sub parse_RFLINK_CRESTA_msg {
   # TODO: DEBUG>RFLINK: parsed to: 0:20, 1:8D, 2:Cresta, 3:ID, 4:2001, 5:TEMP, 6:9.7, 7:HUM, 8:130, 9:BAT, 10:LOW, 11:, 
 
   # 2026.03.08 09:33:36 1: RFLINK_Dispatch '20;B7;Cresta;ID=4102;TEMP=008c;HUM=88;BAT=LOW;'
+  #20;47;Cresta;ID=7903;TEMP=002b;HUM=89;BAT=LOW;
+  
+  #negative values?
+  #The device dependent data of the thermo/hygro-sensor consists of 4 bytes, so n would be 7. This also
+  #means that byte 2 must be 0xCE or 0x0E depending upon the battery status.
+  #Byte 4: BCD coded last two digits of temperature. The high nibble holds the units, low nibbles holds the
+  #tenths.
+  #Byte 5: Sign and first digit of temperature. High nibble holds 0x4 for negative, 0xC for positive. There
+  #may be more info in this nibble (like, whether the sensor measures centigrade or Fahrenheit).
+  #The low nibble holds the first digit of the temperature.
 
   # byte 1
   #0x20-0x3f     Sensor Chn 1
@@ -116,6 +126,10 @@ sub parse_RFLINK_CRESTA_msg {
   }
   
   my $tmp= ( (hex($x[6]) & hex("7FFF")) * 0.1 );
+  # negativ values
+  if ( (hex($x[6]) & hex("8000")) == hex("8000") ){
+    $tmp = "-" . $tmp;
+  } 
   my $hum=sprintf("%X", $x[8]); # $x[8];
   my $bat=$x[10];
   # try to get the device with the name
