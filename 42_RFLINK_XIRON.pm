@@ -100,6 +100,11 @@ sub parse_RFLINK_XIRON_msg {
   my $name=$x[2];
   my $id=$x[4];
   my $tmp= $x[6]; #( hex($x[6]) & hex("7FFF") * 0.1 );
+  #negativ temperature?
+  if ( (hex($x[6]) & hex("8000")) == hex("8000") )
+  {
+      $tmp = "-" . $tmp;
+  }
   my $hum= $x[8]; #(hex($x[8]); #Xiron gives humidity in hex?
   #sprintf("%X", $x[8]); # $x[8];
   my $bat=$x[10];

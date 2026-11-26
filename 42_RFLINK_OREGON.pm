@@ -111,6 +111,11 @@ sub parse_RFLINK_OREGON_msg {
   # $sub_string2 = substr($string, 4, 5);
   
   my $tmp= ( (hex($x[6]) & hex("7FFF")) * 0.1 );
+  #negativ temperature?
+  if ( (hex($x[6]) & hex("8000")) == hex("8000") )
+  {
+      $tmp = "-" . $tmp;
+  }
   #my $hex_temp_val = hex($tmp);
   
   my $hum=$x[8]; #sprintf("%X", $x[8]); # $x[8];
