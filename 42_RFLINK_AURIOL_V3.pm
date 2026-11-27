@@ -14,7 +14,7 @@
 # 4: log unknown protocols
 # 5: log decoding hexlines for debugging
 #
-# $Id: 42_RFLINK_AURIOL_V3.pm 5598 2025-11-07 15:26:25Z hjgode $
+# $Id: 42_RFLINK_AURIOL_V3.pm 9004 2026-03-08 09:46:05Z hgode $
 package main;
 
 use strict;

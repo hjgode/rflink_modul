@@ -42,7 +42,7 @@
 #
 # The GNU General Public License may also be found at http://www.gnu.org/licenses/gpl-2.0.html .
 ###########################
-# $Id: 40_RFLINK.pm 11307 2016-04-25 08:02:06Z rudolfkoenig $
+# $Id: 40_RFLINK.pm 23039 2026-03-11 12:09:43Z hgode $
 
 package main;
 

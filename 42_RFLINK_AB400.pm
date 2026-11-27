@@ -14,7 +14,7 @@
 # 4: log unknown protocols
 # 5: log decoding hexlines for debugging
 #
-# $Id: 42_RFLINK_AB400D.pm 5598 2025-11-07 15:26:25Z hjgode $
+# $Id: 42_RFLINK_AB400.pm 7670 2025-11-17 10:08:32Z hgode $
 package main;
 
 use strict;

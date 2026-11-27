@@ -14,7 +14,7 @@
 # 4: log unknown protocols
 # 5: log decoding hexlines for debugging
 #
-# $Id: 42_RFLINK_XIRON.pm 5598 2025-11-07 15:26:25Z hjgode $
+# $Id: 42_RFLINK_XIRON.pm 8106 2026-11-27 07:18:23Z hgode $
 package main;
 
 use strict;
