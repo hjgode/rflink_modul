@@ -99,6 +99,7 @@ sub parse_RFLINK_CRESTA_msg {
   #20;47;Cresta;ID=7903;TEMP=002b;HUM=89;BAT=LOW;
   
   #negative values?
+  # 20;AF;Cresta;ID=2001;TEMP=8030;HUM=113;BAT=LOW;
   #The device dependent data of the thermo/hygro-sensor consists of 4 bytes, so n would be 7. This also
   #means that byte 2 must be 0xCE or 0x0E depending upon the battery status.
   #Byte 4: BCD coded last two digits of temperature. The high nibble holds the units, low nibbles holds the

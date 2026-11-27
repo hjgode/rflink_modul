@@ -1,5 +1,5 @@
 #################################################################################
-# 42_RFLINK_XIRON.pm
+# 42_RFLINK_XIRON.pm:
 # Modul for FHEM to decode RFLINK_XIRON messages
 #
 # (c) 2025-2025 Copyright: hjgode
